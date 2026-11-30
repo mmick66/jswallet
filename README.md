@@ -118,6 +118,44 @@ runs ESLint and the tests.
 As stated above this is **not** production code.
 It is set to work with *testnet4* by default but by a simple change in `src/env.json` it could well function with real bitcoins!
 
+## Code signing policy
+
+Free code signing provided by [SignPath.io](https://about.signpath.io/), certificate by
+[SignPath Foundation](https://signpath.org/).
+
+This covers the Windows installer, from the first release signed this way. Releases up to 1.2.0 are
+not code-signed.
+
+- Committers and reviewers: [Michael Michailidis](https://github.com/mmick66)
+- Approvers: [Michael Michailidis](https://github.com/mmick66)
+
+Every installer is built from this repository's source by the
+[Release workflow](.github/workflows/release.yml), from the release's tag, and each signing is
+approved by hand.
+
+### Privacy policy
+
+JSWallet has no accounts, no telemetry, no crash reports and no automatic updates. It contacts two
+services, over HTTPS, and nothing else:
+
+- [mempool.space](https://mempool.space): it sends your wallets' addresses to read their balances,
+  unspent outputs and history, the IDs of the transactions you spend from, and each transaction you
+  send, to broadcast it. It also reads the recommended fees and the current prices. This happens as
+  the app opens and when you reload or send.
+- [api.blockchain.info](https://www.blockchain.com/explorer/api): it reads the price chart. No
+  wallet data is sent.
+
+Each service sees your IP address with the requests, under its own privacy policy. Your recovery
+phrases, private keys and passwords never leave your computer.
+
+To uninstall, remove JSWallet from *Settings › Apps* on Windows, delete the app on macOS, or remove
+the `jswallet` package on Linux. The wallets stay in the app's data folder (see Wallet storage)
+until you delete it.
+
+## License
+
+[MIT](LICENSE)
+
 <!-- tutti:requires -->
 <!-- Generated from "requires" in .tutti/settings.json: change the list, then run tutti requires --readme. -->
 ## What to install
